@@ -2,7 +2,7 @@
 
 This repository contains documentation and reusable GitHub Copilot customisations. It has no application, test runner or test environment. Do not run application commands or deploy from here.
 
-Keep guides 00–05 and reference modules 1–8 aligned with `docs/index.md` and `docs/_data/navigation.yml`. Check local Markdown links and YAML front matter. Keep presenter notes in the root README, outside Pages. Use Australian English and fictional examples, not claims about internal systems.
+Keep guides 00–05 and modules 1–8 aligned with `docs/index.md` and `docs/_data/navigation.yml`. Check local Markdown links and YAML front matter. Every exercise must work independently, with a self-check and a route that does not require Copilot. Keep executable examples in the separate practice repository. Use Australian English and fictional examples, not claims about internal systems.
 
 ## Example brief for an approved test repository
 

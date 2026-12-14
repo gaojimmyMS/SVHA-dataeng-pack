@@ -27,4 +27,15 @@ Document the impact, evidence for and against each explanation, unresolved risk 
 
 This pack's Pages workflow publishes documentation only. Inspect the target suite's own pipeline for test evidence.
 
-[Previous: module 5](05-review-a-pull-request.md) | [Guardrails](../05-guardrails-and-tokens.md) | [Next: module 7](07-work-items-and-playback.md)
+## Practise: distinguish a retry from a comparison
+
+Unlike the intermittent illustration above, the practice defect is deterministic. Reset and repeat length 40 twice in Practice, then once in Reference. Keep the same browser and steps. Label each attempt and write one thing you still cannot conclude.
+
+> Optional Copilot prompt: Classify my three observations as first attempt, retry or comparison. Separate evidence from hypotheses. Do not change code or recommend automatic retries.
+
+<details>
+<summary>Self-check: is this flaky?</summary>
+<p>Practice reopens with Sample on both attempts. Reference reopens with 40 letters. The third attempt changed mode. These results show a reproducible difference, not intermittency or a live service failure.</p>
+</details>
+
+[Learning paths](../before-the-session.md#choose-your-path) | [Previous: module 5](05-review-a-pull-request.md) | [Guardrails](../05-guardrails-and-tokens.md) | [Next: module 7](07-work-items-and-playback.md)

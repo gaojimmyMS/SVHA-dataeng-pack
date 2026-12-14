@@ -1,6 +1,6 @@
 # 1. Install and sign in
 
-**Prerequisites:** an authorised GitHub account with Copilot access and permission to read the intended repository.
+**Optional:** skip installation for the [browser exercise](before-the-session.md). To use Copilot, you need an authorised GitHub account with Copilot access and permission to read the intended repository.
 
 1. Use the software installation process approved for your device. See the [official product page](https://github.com/features/copilot) for GitHub Copilot information.
 2. Launch the GitHub Copilot app and sign in with the account authorised for your Australian Unity work.

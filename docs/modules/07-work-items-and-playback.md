@@ -37,4 +37,15 @@ Record model and usage information only where exposed and allowed. Do not estima
 
 Use synthetic screenshots and a reviewed summary. Keep personal, health and financial information, internal URLs, private work-item contents and credentials out of this pack and any public dashboard.
 
-[Previous: module 6](06-failure-triage.md) | [Guardrails and tokens](../05-guardrails-and-tokens.md) | [Next: module 8](08-which-tool-when.md)
+## Practise: hand off the rejected change
+
+Use your length 41 notes to write a local defect draft. Include the revision or download date, precondition, steps, impact and untested risk. If using the worked example, label it illustrative. Do not publish the exercise.
+
+> Optional Copilot prompt: Rewrite my synthetic AC2 observations as a reproducible defect. Preserve failed attempts, label the comparison and list missing evidence. Do not invent a cause or post anything.
+
+<details>
+<summary>Self-check: could another person reproduce it?</summary>
+<p>Check for Practice mode, initial Sample, 41 letters, Save, validation message and Reopen. Expected Sample, observed 40 letters. The rejected edit overwrites the previous value. Name a gap such as persistence across devices, which the local model cannot test.</p>
+</details>
+
+[Learning paths](../before-the-session.md#choose-your-path) | [Previous: module 6](06-failure-triage.md) | [Guardrails and tokens](../05-guardrails-and-tokens.md) | [Next: module 8](08-which-tool-when.md)

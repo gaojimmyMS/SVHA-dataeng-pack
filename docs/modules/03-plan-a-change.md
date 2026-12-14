@@ -17,6 +17,7 @@ Start each case with an independent synthetic profile named `Sample`. Use repeat
 | AC2-empty | 0 | Validation message; reopen shows `Sample` | UI and validation |
 | AC1-min | 1 | Reopen shows `A` | Validation and persistence |
 | AC1-normal | 20 | Reopen shows all 20 characters | Integration |
+| AC1-near-max | 39 | Reopen shows all 39 characters | Validation |
 | AC1-max | 40 | Reopen shows all 40, without truncation | UI journey |
 | AC2-over | 41 | Validation message; reopen shows `Sample` | UI and validation |
 
@@ -28,4 +29,15 @@ Do spaces count? How are combined Unicode characters counted? What should happen
 
 In Plan mode, ask Copilot to map these cases to existing test names and identify uncovered risks. Review the mapping against assertions, not filenames. A proposed case is not an executed test.
 
-[Previous: module 2](02-repository-context.md) | [Projects and sessions](../02-projects-and-sessions.md) | [Next: module 4](04-build-and-test.md)
+## Practise: complete the boundary table
+
+Extend your [quick start](../before-the-session.md) notes with 0, 1 and 39 in Practice. Reset before each case. Record the message and reopened value for all six lengths. The suggested layers above describe a real suite, not the local lab.
+
+> Optional Copilot prompt: Compare my six rows with AC1 and AC2. Which failures would be invisible if I checked only the save message? Do not assume an API was called.
+
+<details>
+<summary>Self-check: classify the six rows</summary>
+<p>0 rejects and preserves Sample. 1, 20 and 39 save exactly. 40 and 41 both fail on the reopened value, not the message. If you did not execute, these are predictions. Do not infer a whitespace rule.</p>
+</details>
+
+[Learning paths](../before-the-session.md#choose-your-path) | [Previous: module 2](02-repository-context.md) | [Projects and sessions](../02-projects-and-sessions.md) | [Next: module 4](04-build-and-test.md)

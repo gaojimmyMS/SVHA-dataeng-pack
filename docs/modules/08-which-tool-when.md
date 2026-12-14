@@ -36,4 +36,15 @@ For a public illustration, use synthetic counts and mark them as synthetic. For 
 
 Do not present static data as live, fabricated usage as telemetry, or an HTML artifact as an app feature that every installation includes.
 
-[Previous: module 7](07-work-items-and-playback.md) | [Harnesses and toolkits](../04-harness-and-toolkits.md) | [Module index](../index.md#modules-title)
+## Practise: choose the least access needed
+
+Choose a tool and explain what it can prove for three tasks: check visible feedback, compare model behaviour and critique a test. Decide whether any task needs a connector.
+
+> Optional Copilot prompt: Propose the smallest toolset for these three local tasks. Challenge any unnecessary network access, write permissions or claims of integration coverage.
+
+<details>
+<summary>Self-check: can you stay offline?</summary>
+<p>Yes. Use the local browser for feedback, Node for the model and a text editor for a manual review. Optional Copilot review needs approved access, but the exercise itself needs no connector. None of these checks proves a hosted service works.</p>
+</details>
+
+[Finish with the quiz](../before-the-session.md#final-quiz) | [Previous: module 7](07-work-items-and-playback.md) | [Harnesses and toolkits](../04-harness-and-toolkits.md) | [Module index](../index.md#modules-title)
