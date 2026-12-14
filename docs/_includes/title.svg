@@ -1,0 +1,30 @@
+<svg class="pixel-title" viewBox="0 0 82 18" aria-hidden="true" fill="currentColor">
+  <defs>
+    <path id="letter-g" d="M1 0h4v1H1v5h3V4H2V3h3v4H1V6H0V1h1z"/>
+    <path id="letter-i" d="M0 0h5v1H3v5h2v1H0V6h2V1H0z"/>
+    <path id="letter-t" d="M0 0h5v1H3v6H2V1H0z"/>
+    <path id="letter-o" fill-rule="evenodd" d="M1 0h3v1h1v5H4v1H1V6H0V1h1zm0 1v5h3V1z"/>
+    <path id="letter-p" fill-rule="evenodd" d="M0 0h4v1h1v3H4v1H1v2H0zm1 1v3h3V1z"/>
+    <path id="letter-s" d="M1 0h4v1H1v2h3v1H1V3H0V1h1zM4 4h1v2H4v1H0V6h4z"/>
+  </defs>
+  <g>
+    <use href="#letter-g"/><use href="#letter-i" x="6"/><use href="#letter-t" x="12"/>
+    <path d="M18 0h1v3h3V0h1v7h-1V4h-3v3h-1zM24 0h1v6h3V0h1v6h-1v1h-3V6h-1z"/>
+    <path fill-rule="evenodd" d="M30 0h4v1h1v2h-1v1h1v2h-1v1h-4zm1 1v2h3V1zm0 3v2h3V4z"/>
+    <path d="M40 0h4v1h-4v5h4v1h-4V6h-1V1h1z"/>
+    <use href="#letter-o" x="45"/><use href="#letter-p" x="51"/><use href="#letter-i" x="57"/>
+    <path d="M63 0h1v6h4v1h-5z"/>
+    <use href="#letter-o" x="69"/><use href="#letter-t" x="75"/>
+  </g>
+  <g transform="translate(0 10)" fill="var(--cp-accent)">
+    <path d="M0 0h5v1H1v2h3v1H1v3H0z"/>
+    <use href="#letter-o" x="6"/><use href="#letter-p" x="12"/>
+    <path d="M14 5h2v1h1v1h-1V6h-2z"/>
+    <use href="#letter-t" x="21"/>
+    <path d="M27 0h5v1h-4v2h3v1h-3v2h4v1h-5z"/>
+    <use href="#letter-s" x="33"/><use href="#letter-t" x="39"/><use href="#letter-i" x="45"/>
+    <path d="M51 0h1v1h1v1h-1v5h-1zm2 2h1v1h-1zm1 1h1V0h1v7h-1V4h-1z"/>
+    <use href="#letter-g" x="57"/>
+    <path class="cursor" fill="#2da44e" d="M65 6h5v1h-5z"/>
+  </g>
+</svg>

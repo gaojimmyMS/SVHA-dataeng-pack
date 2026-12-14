@@ -1,0 +1,43 @@
+<svg class="landscape" viewBox="0 0 160 112" shape-rendering="crispEdges" aria-hidden="true">
+  <defs>
+    <path id="spark" d="M0 2h2V0h1v2h2v1H3v2H2V3H0z"/>
+    <path id="pine" d="M4 0h1v3h1v2h1v2H6v1h2v2h1v2H5v3H4v-3H0v-2h1V8h2V7H2V5h1V3h1z"/>
+    <pattern id="soil" width="12" height="6" patternUnits="userSpaceOnUse">
+      <path fill="#30363d" d="M0 0h12v6H0z"/><path fill="#161b22" d="M0 0h4v2H0zM7 3h3v2H7z"/>
+    </pattern>
+  </defs>
+  <path fill="#0d1117" d="M0 0h160v112H0z"/>
+  <path fill="#0a3069" d="M0 36h160v55H0z"/>
+  <path fill="#0550ae" d="M0 49h160v42H0z"/>
+  <path fill="#388bfd" d="M0 61h160v30H0z"/>
+  <path fill="#ddf4ff" d="M113 15h14v2h5v3h3v4h3v5h2v12h-2v5h-3v4h-4v3h-22v-3h-4v-4h-3v-5h-2V29h2v-5h3v-4h3v-3h5z"/>
+  <path fill="#80ccff" d="M100 35h40v2h-40zM101 41h38v3h-38zM105 48h30v2h-30z"/>
+  <g fill="#f0f6fc">
+    <use href="#spark" x="16" y="18"/><use href="#spark" x="86" y="9"/><use href="#spark" x="147" y="26"/>
+    <path d="M6 8h1v1H6zM45 21h2v2h-2zM60 7h1v1h-1zM136 8h1v1h-1zM94 27h1v1h-1zM31 10h1v1h-1z"/>
+  </g>
+  <path fill="#58a6ff" d="M0 41h10v-3h6v-4h13v3h5v4h9v2H0zM121 45h14v-3h9v-3h10v3h6v5h-39z"/>
+  <path fill="#0c4185" d="M0 57h8v4h6v4h8v5h6v-4h5v-5h6v-5h6v-4h5v4h6v7h8v7h30v-5h7v-5h6v-4h5v5h5v5h5v4h6v-4h6v-5h6v-6h6v-4h5v4h5v5h4v31H0z"/>
+  <path fill="#102747" d="M0 69h12v5h12v4h12v4h80v-4h14v-4h15v-5h15v23H0z"/>
+  <g fill="#010409">
+    <use href="#pine" transform="translate(2 59) scale(2)"/><use href="#pine" x="22" y="72"/>
+    <use href="#pine" transform="translate(138 57) scale(2)"/><use href="#pine" x="130" y="71"/>
+    <path d="M0 85h18v2h17v-2h85v2h16v-3h24v28H0z"/>
+  </g>
+  <path fill="url(#soil)" d="M28 93h101v19H28z"/>
+  <path fill="#238636" d="M28 90h101v6h-7v3h-5v-3H93v2h-7v-2H49v4h-5v-4H28z"/>
+  <path fill="#56d364" d="M28 88h101v4H28z"/>
+  <!-- A field terminal with a passing check and a tiny bug on the platform. -->
+  <g fill="#010409">
+    <path d="M66 19h7v7h-2v6h17v3h4v4h3v7h4v16h-4v6h-4v3h-7v4h5v8h3v5H76v-9H63v9H47v-5h3v-8h5v-4h-7v-3h-4v-6h-4V46h4v-7h3v-4h4v-3h17v-6h-2z"/>
+    <path d="M95 65h6v-5h5v-4h6v7h-4v5h-4v5h-9z"/>
+  </g>
+  <path fill="#eac54f" d="M67 20h5v5h-5zM42 48h3v11h-3zM94 48h3v11h-3zM97 67h5v-5h5v-4h3v4h-4v5h-4v4h-5z"/>
+  <path fill="#b1bac4" d="M52 35h35v3h4v3h1v24h-4v3H51v-3h-4V41h1v-3h4zM57 71h25v6H57zM52 78h8v7H50v-2h2zM79 78h8v5h2v2H79z"/>
+  <path fill="#f0f6fc" d="M52 35h35v3H52zM48 38h4v3h-4zM47 41h3v21h-3zM57 71h22v3H57z"/>
+  <path fill="#010409" d="M54 40h31v2h3v18h-3v2H54v-2h-3V42h3z"/>
+  <path fill="#56d364" d="M60 50h4v3h3v-3h3v-3h3v-3h5v4h-3v3h-3v3h-3v3h-5v-3h-4zM80 64h5v2h-5z"/>
+  <path fill="#ff7b72" d="M111 78h2v2h6v-2h2v2h-2v2h3v2h-2v2h2v2h-3v-2h-6v2h-3v-2h2v-2h-2v-2h3v-2h-2z"/>
+  <path fill="#010409" d="M114 82h1v2h-1zM117 82h1v2h-1z"/>
+  <g fill="#eac54f"><use href="#spark" x="104" y="49"/><use href="#spark" x="31" y="56"/></g>
+</svg>
