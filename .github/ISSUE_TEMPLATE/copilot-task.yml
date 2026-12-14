@@ -1,18 +1,21 @@
-name: Copilot-ready task
-description: A well-scoped task that a person or an agent can pick up
+name: Test engineering task
+description: Scope test design, automation or failure investigation using synthetic data only
 labels: ["copilot-ready"]
 body:
   - type: textarea
     id: context
-    attributes: {label: Context, description: "Why this matters; links to requirement / design"}
+    attributes: {label: Requirement and risk, description: "What could go wrong and who would be affected? No private data or internal links."}
     validations: {required: true}
   - type: textarea
     id: acceptance
-    attributes: {label: Acceptance criteria, description: "Testable bullet points"}
+    attributes: {label: Acceptance criteria, description: "Preconditions, synthetic inputs and observable expected outcomes"}
     validations: {required: true}
   - type: textarea
     id: constraints
-    attributes: {label: Constraints, description: "Files in/out of scope, API contract, mock vs live"}
+    attributes: {label: Test scope, description: "Test layer, exclusions, mock or approved non-production environment and dependencies"}
+  - type: textarea
+    id: evidence
+    attributes: {label: Evidence, description: "Revision, steps, actual result, retries and gaps. Mark unrun cases explicitly. No raw logs or secrets."}
   - type: dropdown
     id: mode
-    attributes: {label: Suggested approach, options: ["Plan", "Interactive", "Autopilot", "Cloud agent"]}
+    attributes: {label: Task type, options: ["Test design", "Automation", "Coverage review", "Failure triage"]}

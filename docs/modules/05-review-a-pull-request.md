@@ -12,20 +12,21 @@ Link the issue and identify the intended behaviour, scope, implementation choice
 
 If work happened in an isolated checkout, confirm the intended branch and commit reached the PR.
 
-## Developer review lens
+## Test engineering review
 
 | Area | Questions |
 |---|---|
 | Behaviour | Do the acceptance criteria hold, including error and recovery paths? |
-| Types and contracts | Are DTOs, nullability and error handling consistent across UI, gateway client and mocks? |
-| State | Are timers, subscriptions and requests cleaned up? Can data leak into the next kiosk session? |
-| Tests | Would these tests fail without the fix? Are the important edge cases represented? |
+| Contracts | Do the fixtures and mocks reflect documented validation and error responses? |
+| Isolation | Can cases run alone, in a different order and in parallel without sharing profile state? |
+| Assertions | Would the test catch a save that reports success but discards the value? |
+| Reliability | Are waits tied to observable events? Did retries, skips or snapshot updates hide a failure? |
 | Scope | Are unrelated refactors, generated files or dependency changes justified? |
-| Safety | Are secrets, employee data and production endpoints absent? |
+| Safety | Are fixtures synthetic and reports free of private data, credentials and production endpoints? |
 
 ## Agent review is input, not approval
 
-The example `kiosk-reviewer` and `api-contract-checker` agents are read-only roles. Discovery and available tools vary by client (verify). Findings still need human judgement, and fixes belong in an implementation session.
+The example `test-reviewer` and `api-contract-checker` agents are read-only roles. Discovery and available tools vary by client. Findings still need human judgement, and fixes belong in a separate editing session.
 
 Human review, branch protection and required Actions checks apply to AI-assisted changes just as they do to manual changes. Security scanning and automated fix capabilities depend on licensing, policy and repository configuration (verify).
 
@@ -33,4 +34,4 @@ Human review, branch protection and required Actions checks apply to AI-assisted
 
 Review the updated diff and rerun checks affected by the change. A successful old run does not validate new commits. Do not merge simply because the agent reported success.
 
-[Previous: module 4](04-build-and-test.md) | [Guardrails](../05-guardrails-and-tokens.md) | [Next: module 6](06-sandpit-delivery.md)
+[Previous: module 4](04-build-and-test.md) | [Guardrails](../05-guardrails-and-tokens.md) | [Next: module 6](06-failure-triage.md)

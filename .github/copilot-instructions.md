@@ -1,9 +1,7 @@
-# Repository instructions for GitHub Copilot
+# GitHub Copilot for Australian Unity test engineers
 
-- Read `AGENTS.md` first. This repository is a reference pack; the rules below are examples for the Pacific National sign-on kiosk (Next.js + TypeScript). Apply them to application code only, after confirming the seeded repo's conventions.
-- Follow the PN design system tokens and components; do not introduce new UI libraries without asking.
-- Accessibility: kiosk mode is touch-first — min 48px touch targets, high contrast, no hover-only interactions.
-- API calls go through `lib/api/` clients only; never call fetch directly from components.
-- Use synthetic data only. Never generate or paste real employee identifiers, card numbers or production URLs.
-- When unsure about an API contract, stop and ask rather than invent an endpoint.
-- Prefer small, reviewable diffs. Explain trade-offs in the PR description.
+- Read `AGENTS.md` first. This is a reference pack, not a runnable suite. Apply the following examples only in an approved target repository.
+- Map acceptance criteria to risks, preconditions, synthetic inputs and observable expected outcomes. Ask about ambiguous rules and missing contracts.
+- Follow existing test, fixture and reporting conventions. Keep automation independent and deterministic; do not edit product behaviour to satisfy tests.
+- Use synthetic data and approved non-production environments only. Exclude real member and staff details, health and financial records, credentials, raw traces and internal URLs.
+- Separate designed cases from executed checks, mocks from integration, and observations from hypotheses. Report failures, retries and untested risks for human review.

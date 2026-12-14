@@ -8,7 +8,7 @@ description: Reuse instructions, agents and skills across VS Code, CLI and the C
 
 ## Context belongs with the code
 
-| Layer | Developer responsibility |
+| Layer | Test engineer's responsibility |
 |---|---|
 | `AGENTS.md` | Keep the repository brief, safe boundaries and definition of done accurate |
 | Copilot instructions | Preserve shared conventions and match path-scoped rules to the actual tree |
@@ -26,7 +26,7 @@ A separate worktree can share the repository history without sharing uncommitted
 
 ## A useful hand-off record
 
-Keep the issue reference, intended branch/commit, changed files, decisions, checks already run and unresolved questions together. State which outputs are prepared rather than freshly generated.
+Keep the criterion, branch/commit, test selector, fixture, dependency mode, baseline result and unresolved questions together. State which outputs are prepared rather than freshly generated.
 
 Source files and version-controlled rules are reusable where supported. Chats, active agent state, running terminals, personal settings, connector credentials and approvals do not automatically follow.
 

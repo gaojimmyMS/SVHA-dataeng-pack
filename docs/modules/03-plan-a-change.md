@@ -1,42 +1,31 @@
 ---
-title: "Module 3: Plan a bounded change"
-description: Turn a kiosk issue into explicit behaviour, a small implementation plan and test evidence.
+title: "Module 3: Design risk-based tests"
+description: Translate a fictional member profile rule into prioritised cases and open questions.
 ---
-# Module 3: Plan a bounded change
+# Module 3: Design risk-based tests
 
-**Focus:** make the task precise enough to review before code is generated.
+## Example requirement
 
-## From work item to technical intent
+This fictional example is not an Australian Unity product rule. **AC1:** A member can save a preferred name of 1–40 characters and sees the saved value when reopening the profile. **AC2:** An empty or overlong value shows a validation message and leaves the saved value unchanged.
 
-A useful issue records the user-visible behaviour, acceptance criteria, relevant code and contracts, exclusions, dependencies and expected evidence. Separate confirmed requirements from assumptions.
+## From risk to cases
 
-For a sign-on kiosk, session clearing and API failure handling are behaviour decisions, not implementation details for an agent to invent.
+Start each case with an independent synthetic profile named `Sample`. Use repeated ASCII `A` characters to isolate length from character-set questions. Prioritise silent data loss and incorrect acceptance over presentation details.
 
-## Example: an idle-timeout change
+| Case | Input length | Expected observation | Suggested layer |
+|---|---|---|---|
+| AC2-empty | 0 | Validation message; reopen shows `Sample` | UI and validation |
+| AC1-min | 1 | Reopen shows `A` | Validation and persistence |
+| AC1-normal | 20 | Reopen shows all 20 characters | Integration |
+| AC1-max | 40 | Reopen shows all 40, without truncation | UI journey |
+| AC2-over | 41 | Validation message; reopen shows `Sample` | UI and validation |
 
-The 60-second timeout is a teaching example, not an approved product requirement.
+The 40-character case catches an exclusive upper bound. The 41-character case catches silent truncation that would otherwise look like a successful save. A validation-only test cannot prove persistence.
 
-| Decision | Planning question |
-|---|---|
-| Timer boundary | Which inputs reset the timer, and when is it active? |
-| Session state | What must be cleared, and can another person see previous data? |
-| API work | What happens to in-flight requests and late responses? |
-| Navigation | Which existing sign-on route should receive the user? |
-| Tests | How are time, activity and cleanup controlled deterministically? |
-| Exclusions | Are authentication changes or a wider UI redesign explicitly out of scope? |
+## Questions before automation
 
-## What a reviewable plan contains
+Do spaces count? How are combined Unicode characters counted? What should happen if saving times out? Ask the requirement owner before treating any answer as a pass condition. An exploratory check can record what happens without declaring it correct.
 
-- Affected components, state boundaries and API contracts, using real repository paths.
-- A small sequence of changes rather than an application rewrite.
-- Tests that distinguish the new behaviour from the current behaviour.
-- Unknowns that need a human decision before implementation.
-- A fallback or rollback approach if the change cannot be integrated safely.
-
-Use Plan to inspect the code and propose an approach. Plans are not evidence that tests passed or that a feature works.
-
-## Scope across teams
-
-Agree the UI/API boundary before separate agents or teams work in parallel. Document shared contract changes and ownership rather than letting each surface invent its own DTOs.
+In Plan mode, ask Copilot to map these cases to existing test names and identify uncovered risks. Review the mapping against assertions, not filenames. A proposed case is not an executed test.
 
 [Previous: module 2](02-repository-context.md) | [Projects and sessions](../02-projects-and-sessions.md) | [Next: module 4](04-build-and-test.md)

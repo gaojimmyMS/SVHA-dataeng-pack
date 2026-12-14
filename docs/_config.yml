@@ -1,5 +1,5 @@
-title: GitHub Copilot App Enablement Session
-description: Developer modules and guides for Copilot app enablement, repository context, build/test, review and non-production delivery
+title: GitHub Copilot for Australian Unity test engineers
+description: Test design, regression automation, failure triage and evidence with the GitHub Copilot app.
 theme: jekyll-theme-primer
 plugins:
   - jekyll-optional-front-matter

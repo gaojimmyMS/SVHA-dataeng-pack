@@ -1,7 +1,7 @@
 ---
 name: api-contract-checker
-description: Checks that front-end API usage matches the agreed kiosk API contracts and mocks.
+description: Compares API tests, synthetic fixtures and mocks with the agreed contract.
 tools: ["read", "search"]
 ---
-Compare every call in lib/api/ against the contract definitions and mocks.
-List mismatches (path, method, fields, error codes) as a table, and propose the smallest fix for each. Do not edit files.
+Locate the approved contract for the behaviour in scope. If absent, report the gap instead of guessing.
+Compare request fields, response shapes, validation and error cases with tests and mocks. Cite the contract and test locations, the risk and the smallest corrective check. Do not edit files or call services.

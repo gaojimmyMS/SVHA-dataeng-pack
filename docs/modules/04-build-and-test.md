@@ -1,39 +1,38 @@
 ---
-title: "Module 4: Build and test a vertical slice"
-description: Connect a small Next.js and TypeScript change to typed API boundaries and meaningful tests.
+title: "Module 4: Automate regression checks"
+description: Choose a test layer, isolate synthetic fixtures and verify observable outcomes.
 ---
-# Module 4: Build and test a vertical slice
+# Module 4: Automate regression checks
 
-**Focus:** deliver one narrow behaviour across the UI, state and API boundary before expanding scope.
+## Choose the cheapest check that proves the claim
 
-## Work inside the application's conventions
+Use the target suite's existing runner and helpers. A fast validation test can cover every length boundary. A contract check compares requests and errors with the agreed specification. A smaller set of journey tests can show whether a member sees the saved value after reopening.
 
-Use the seeded repository's actual Next.js layout, TypeScript types, data-access helpers and test runner. Paths shown in this starter pack are examples, not proof of the application structure.
+For the [fictional profile rule](03-plan-a-change.md), a success banner alone misses a lost update. This pseudocode describes the intended observations, not a callable API:
 
-Keep environment access and credentials on the appropriate server side. Do not put secrets in browser code or expose them through public configuration.
+```text
+for each (length, accepted) in [(40, true), (41, false)]:
+    arrange a fresh synthetic profile with saved name "Sample"
+    try:
+        enter "A" repeated length times and attempt to save
+        if accepted:
+            wait for save completion
+        else:
+            assert an accessible validation message is shown
+        reopen the profile and wait for a fresh read to complete
+        assert displayed name equals (entered value if accepted else "Sample")
+    finally:
+        remove the isolated fixture
+```
 
-## Live API and mock boundary
+Keep the expected input separate from the value the UI displays while typing. Reading the expected value back from a truncated field could make a broken test pass. Prefer a condition with a bounded timeout over a fixed sleep.
 
-The event brief uses APIs through a gateway to TMS, with a mock backend as fallback. The application repository is the authority for endpoint paths, DTOs and fallback configuration.
+## Control dependencies
 
-| Boundary | Check |
-|---|---|
-| Request | Required fields, validation, cancellation and duplicate submission behaviour |
-| Response | Typed success, empty and error states; safe handling of unexpected data |
-| Mock | Same contract as the intended API, with synthetic fixtures and explicit failure cases |
-| UI | Loading, retry and recovery states; keyboard and touch interaction |
-| Integration | A mock pass is labelled as a mock pass, not evidence that the gateway was reached |
+Use supported synthetic fixtures and contract-backed mocks to reproduce errors. If the UI prevents entry of a 41st character, record the observed behaviour against AC2; do not quietly change the expected result. Check the service boundary separately where its contract permits. A mock cannot prove persistence in a deployed service.
 
-## Evidence worth keeping
+## Evidence for review
 
-Use the documented lint, type-check, test and build commands. Do not assume every repository defines the same npm scripts.
-
-For an idle-timeout example, focused tests would cover expiry, activity reset, session cleanup and unmount cleanup. Check kiosk, tablet and mobile presentation where the changed behaviour is visible.
-
-Record the command, result and relevant limitations. Distinguish tests actually run from suggested tests or prepared screenshots.
-
-## Review the running result
-
-Use an available browser/Canvas preview (verify), or a normal browser. Inspect the diff as well as the screen: a convincing UI is not a substitute for correct state or API handling.
+Run the documented focused selection in the approved test repository. Record revision, command or manual steps, environment, fixture, dependency mode and actual result. Where practical, confirm the regression check fails on a known affected revision and passes on the fix. Otherwise mark that comparison unverified.
 
 [Previous: module 3](03-plan-a-change.md) | [Integrated Canvas](../03-canvas.md) | [Next: module 5](05-review-a-pull-request.md)

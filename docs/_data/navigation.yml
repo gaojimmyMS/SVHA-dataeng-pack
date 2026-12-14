@@ -2,47 +2,47 @@
   items:
     - title: Overview
       url: /
-      summary: The developer reference library.
+      summary: GitHub Copilot for Australian Unity test engineers.
     - title: Before the session
       url: /before-the-session.html
-      summary: Prepare your account, kiosk clone, local tooling and safe test data.
-- title: Developer modules
+      summary: Prepare your account, test repository, runner and synthetic data.
+- title: Test engineering modules
   items:
     - title: Setup check
       module: "1"
       short: Setup
       url: /modules/01-setup-check.html
-      summary: Confirm app access, the seeded repository and your local development baseline.
+      summary: Confirm app access and establish a baseline for the test suite.
     - title: Repository context and client hand-offs
       module: "2"
       short: Context
       url: /modules/02-repository-context.html
       summary: Bring instructions, agents and skills from VS Code and CLI into the app.
-    - title: Plan a bounded change
+    - title: Design risk-based tests
       module: "3"
-      short: Plan
+      short: Design
       url: /modules/03-plan-a-change.html
-      summary: Turn a kiosk issue into acceptance criteria, a small plan and a test approach.
-    - title: Build and test a vertical slice
+      summary: Map acceptance criteria to boundary cases, expected outcomes and open questions.
+    - title: Automate regression checks
       module: "4"
-      short: Build
+      short: Automate
       url: /modules/04-build-and-test.html
-      summary: Connect Next.js UI, typed API contracts and mock fallback with evidence.
+      summary: Choose test layers, isolate fixtures and assert observable outcomes.
     - title: Review through a pull request
       module: "5"
       short: Review
       url: /modules/05-review-a-pull-request.html
       summary: Review the diff, tests and integration risks before a human approves the change.
-    - title: Deliver to the Azure Sandpit
+    - title: Triage failed tests
       module: "6"
-      short: Deliver
-      url: /modules/06-sandpit-delivery.html
-      summary: Follow the application pipeline from a reviewed commit to a non-production smoke check.
-    - title: Work-item hand-offs and playback
+      short: Triage
+      url: /modules/06-failure-triage.html
+      summary: Investigate CI failures, flaky tests and retries with controlled comparisons.
+    - title: Report defects and test evidence
       module: "7"
-      short: Handoffs
+      short: Report
       url: /modules/07-work-items-and-playback.html
-      summary: Link issues, PRs and evidence; keep Azure DevOps ownership clear and capture learnings.
+      summary: Link reproducible defects, test results and outstanding risks to work items.
     - title: Which tool when
       module: "8"
       short: Tools

@@ -1,9 +1,10 @@
 # 5. Guardrails, models and tokens
 
-- **Data:** synthetic data only; no real employee data, committed secrets or production URLs. Keep local credentials in ignored environment files and Actions secrets where needed.
-- **Autopilot:** only for clear, bounded tasks. Production changes and destructive operations stay under explicit human review.
+- **Data:** use synthetic fixtures only. Keep personal, health and financial information, internal URLs and credentials out of prompts, logs, screenshots and issues. Do not upload raw traces or production extracts.
+- **Execution:** confirm an approved non-production target and isolated data before running tests. Keep production and destructive operations out of scope, including in Autopilot.
+- **Evidence:** distinguish not run, blocked, passed and failed. Preserve the initial failure and record retries separately. A generated test is not proof of coverage.
 - **Same rules for humans and agents:** branch protection, required reviews and Actions checks apply to every PR.
-- **Models:** use the models allowed by PN policy. Model names, Auto/Fusion availability and usage reporting depend on your build and entitlement (verify); the Day 2 tokenomics session covers the detail.
-- **Tokens:** keep sessions focused (one task per session), give context via files rather than long pastes, and note usage in the PR.
+- **Models:** confirm which models and execution locations are permitted for the task. Availability depends on your build and entitlement.
+- **Tokens:** keep one task per session. Point to relevant approved files instead of pasting full reports. Record usage only when available and required.
 
 [Previous: harnesses and toolkits](04-harness-and-toolkits.md) · [Guide index](index.md) · [Cheat sheet](cheat-sheet.md)

@@ -1,5 +1,5 @@
 ---
-description: Turn a GitHub Issue into an implementation plan
+description: Turn a work item into a risk-based test plan
 ---
-Read issue #${input:issue}. Produce a plan with: affected files, approach, test plan, risks, and open questions.
-Do not change any files. Keep it under 20 lines so it can be pasted into the issue.
+Read the approved work item ${input:issue} and existing tests. Map each criterion to risk, priority, preconditions, synthetic input, expected outcome, test layer and existing coverage.
+Include boundary, negative and recovery cases where relevant. Flag missing requirements, dependencies and exclusions. Do not edit files, run tests or post results.

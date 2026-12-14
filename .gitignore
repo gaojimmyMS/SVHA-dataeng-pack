@@ -3,15 +3,20 @@ node_modules/
 .pnp/
 .pnp.*
 
-# Next.js and build outputs
+# Build outputs
 .next/
 out/
 build/
 dist/
-coverage/
 .turbo/
 *.tsbuildinfo
 next-env.d.ts
+
+# Local test evidence
+coverage/
+test-results/
+playwright-report/
+allure-results/
 
 # Local environment and credentials
 .env*
