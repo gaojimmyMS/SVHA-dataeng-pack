@@ -29,9 +29,9 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="{{ '/' | relative_url }}" aria-label="Copilot app enablement home">
+        <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} home">
           <span class="brand-mark" aria-hidden="true">C/</span>
-          <span>Copilot app <span class="brand-detail">Enablement</span></span>
+          <span>Australian Unity <span class="brand-detail">Testing</span></span>
         </a>
         <div class="search-wrap">
           <form role="search" id="guide-search-form">
@@ -82,7 +82,7 @@
           <div class="breadcrumb"><a href="{{ '/' | relative_url }}">Overview</a><span aria-hidden="true">/</span><span>{{ current_title | escape }}</span></div>
         {% endunless %}
         {% if current_module %}
-          <nav class="module-route" aria-label="Developer modules">
+          <nav class="module-route" aria-label="Test engineering modules">
             <ol>
               {% for group in site.data.navigation %}
                 {% for item in group.items %}
@@ -98,8 +98,8 @@
           {{ content }}
         </article>
         <footer class="page-footer">
-          <span>GitHub Copilot App Enablement Session</span>
-          <span>Reference pack, not a runnable kiosk.</span>
+          <span>{{ site.title | escape }}</span>
+          <span>Reference pack, not a runnable test suite.</span>
           <a href="{{ site.github.repository_url }}">View repository <span aria-hidden="true">&#8599;</span></a>
         </footer>
       </main>

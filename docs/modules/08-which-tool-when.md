@@ -1,6 +1,6 @@
 ---
 title: "Module 8: Which tool when"
-description: Choose a development surface and optional integrations without confusing context, permissions or evidence.
+description: Choose a tool for test design, execution or investigation without confusing permissions and evidence.
 ---
 # Module 8: Which tool when
 
@@ -10,9 +10,9 @@ description: Choose a development surface and optional integrations without conf
 
 | Surface or capability | Useful for | Boundary to remember |
 |---|---|---|
-| VS Code | Close code editing, debugging and existing extensions | Editor state and permissions do not automatically transfer to another client |
-| Copilot CLI | Terminal-led inspection, scripts and repository work | Check the working directory, branch and allowed commands |
-| Copilot app | Focused sessions, plans, review and supported Canvas content | Confirm checkout isolation, models and tool availability (verify) |
+| VS Code | Debugging a single test and inspecting fixtures | Editor state and permissions do not automatically transfer to another client |
+| Copilot CLI | Focused test runs and comparison of sanitised results | Check the working directory, branch, target and allowed commands |
+| Copilot app | Case design, coverage review and failure triage in separate sessions | Confirm checkout isolation, models and tool availability |
 | Custom instructions, agents and skills | Reusable team rules and narrow specialist workflows | Discovery, supported tools and invocation differ by client (verify) |
 | Approved connector | Retrieve context from a specific external system | Authentication, scope and read/write permissions remain explicit |
 | Automation | A repeated, bounded check with an agreed owner | Schedule, execution location and activation need deliberate approval |

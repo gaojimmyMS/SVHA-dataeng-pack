@@ -1,6 +1,5 @@
 ---
-applyTo: "lib/api/**,mocks/**"
+applyTo: "tests/api/**,contracts/**,mocks/**"
 ---
-- Contracts are the source of truth; change the contract first, then the client and the mock together.
-- Every client function returns typed results and maps gateway errors to user-friendly messages.
-- Keep the mock and live implementations behind the same interface (`API_MODE=mock|live`).
+- Use the agreed contract for required fields, validation, response shapes and error semantics. Flag missing definitions rather than inventing endpoints or changing the contract.
+- Check synthetic fixtures and mocks against the contract. Include negative cases and distinguish mock results from approved non-production integration results.

@@ -1,23 +1,23 @@
 ---
 title: "Module 1: Setup check"
-description: Establish app access and a known local baseline before changing kiosk code.
+description: Establish app access and a known baseline before changing a test suite.
 ---
 # Module 1: Setup check
 
-**Focus:** distinguish app readiness from application readiness. A signed-in app does not prove that the kiosk can build or reach its APIs.
+**Focus:** distinguish Copilot access from test readiness. A signed-in app does not prove the runner can discover or execute a test.
 
 ## The baseline
 
 | Area | Evidence to look for |
 |---|---|
-| Identity | PN-authorised GitHub account, required Copilot entitlement and repository access |
-| Application | Seeded kiosk clone with its README and package-manager lockfile |
-| Local tools | Versions and commands documented by that repository, not guessed npm scripts |
+| Identity | Authorised GitHub account, required Copilot entitlement and repository access |
+| Suite | Approved repository, runner configuration and one existing case with a known expected outcome |
+| Local tools | Versions and focused commands documented by that repository |
 | Workspace | Actual checkout path, current branch and uncommitted changes |
-| Runtime | Documented local start procedure and synthetic data; mock fallback if required |
-| Delivery | Existing PR checks and non-production workflow identified |
+| Runtime | Isolated synthetic fixture, cleanup procedure and confirmed mock or non-production target |
+| Baseline | Revision, selected test count, actual result and any existing failures before edits |
 
-This reference repository supplies none of the application runtime, API access or Azure resources.
+Check the runner selected the intended case. A command that exits successfully with zero cases is not a passing baseline. This pack supplies no runtime or service access.
 
 ## App orientation
 
@@ -29,7 +29,7 @@ Supported Canvas panels can keep plans, previews and diffs alongside the convers
 
 ## If something is unavailable
 
-An approved pre-cloned repository can avoid a clone delay. The documented mock backend can replace an unavailable API dependency; it does not prove live integration. Unavailable optional tools should not block the core repository workflow.
+An approved pre-cloned repository can avoid a clone delay. If the suite supports mocks, label those results separately and mark unavailable integration checks as blocked.
 
 Do not install an unapproved connector or change shared environment settings to work around an access issue.
 
