@@ -71,7 +71,7 @@
     - title: Harnesses and toolkits
       number: "04"
       url: /04-harness-and-toolkits.html
-      summary: Understand instructions, agents, skills and optional integrations.
+      summary: Browse testing agents, Playwright and TDD skills, coverage tools and MCP servers for Jira, Azure DevOps and GitHub.
     - title: Guardrails and tokens
       number: "05"
       url: /05-guardrails-and-tokens.html

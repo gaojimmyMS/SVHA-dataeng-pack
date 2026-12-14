@@ -5,26 +5,15 @@ home: true
 ---
 <section class="hero" aria-labelledby="session-title">
   <div>
-    <p class="eyebrow">Australian Unity / Test engineering</p>
-    <h1 id="session-title">GitHub Copilot<br>for testing</h1>
+    <h1 id="session-title"><span class="sr-only">GitHub Copilot for testing</span>{% include title.svg %}</h1>
     <p class="hero-lead">Turn a requirement into test cases, check what an automated test actually proves and investigate a failed run with the GitHub Copilot app.</p>
     <div class="hero-actions">
       <a class="button button-primary" href="{{ '/before-the-session.html' | relative_url }}">Before the session <span aria-hidden="true">&#8594;</span></a>
       <a class="button" href="#modules-title">Explore the modules <span aria-hidden="true">&#8595;</span></a>
     </div>
-    <p class="hero-meta">For manual and automation test engineers.</p>
+    <p class="hero-meta"><a href="{{ '/04-harness-and-toolkits.html' | relative_url }}#testing-agents-skills-and-mcp-servers">Browse testing agents, skills and MCP servers &#8594;</a></p>
   </div>
-  <aside class="context-card" aria-label="The cross-client hand-off">
-    <p class="eyebrow">Your existing context, carried forward</p>
-    <h2>One repository. Three surfaces.</h2>
-    <p>A change of surface, not a project restart.</p>
-    <ol class="surface-flow">
-      <li><span class="surface-number" aria-hidden="true">01</span><div><strong>VS Code</strong><small>Start with the code and rules you know.</small></div></li>
-      <li><span class="surface-number" aria-hidden="true">02</span><div><strong>Copilot CLI</strong><small>Inspect the same repository context.</small></div></li>
-      <li><span class="surface-number" aria-hidden="true">03</span><div><strong>GitHub Copilot app</strong><small>Check the checkout, then plan and review.</small></div></li>
-    </ol>
-    <div class="context-files" aria-label="Reusable repository files"><code>AGENTS.md</code><code>*.agent.md</code><code>SKILL.md</code></div>
-  </aside>
+  {% include test-landscape.svg %}
 </section>
 
 <aside class="data-notice" aria-label="Test data safety">
@@ -33,6 +22,17 @@ home: true
     <span>This is a reference pack. Run tests only in an approved test repository and non-production environment.</span>
   </p>
 </aside>
+
+  <aside class="context-card" aria-label="The cross-client hand-off">
+    <h2>One repository. Three surfaces.</h2>
+    <p>For manual and automation test engineers moving between tools, the repository carries the context.</p>
+    <ol class="surface-flow">
+      <li><span class="surface-number" aria-hidden="true">01</span><div><strong>VS Code</strong><small>Start with the code and rules you know.</small></div></li>
+      <li><span class="surface-number" aria-hidden="true">02</span><div><strong>Copilot CLI</strong><small>Inspect the same repository context.</small></div></li>
+      <li><span class="surface-number" aria-hidden="true">03</span><div><strong>GitHub Copilot app</strong><small>Check the checkout, then plan and review.</small></div></li>
+    </ol>
+    <div class="context-files" aria-label="Reusable repository files"><code>AGENTS.md</code><code>*.agent.md</code><code>SKILL.md</code></div>
+  </aside>
 
 <section class="home-section" aria-labelledby="event-title">
   <div class="section-heading"><h2 id="event-title">Did the profile change really save?</h2></div>

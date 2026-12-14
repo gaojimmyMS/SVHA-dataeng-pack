@@ -15,6 +15,8 @@ Start with the [readiness checklist](docs/before-the-session.md) or [prompt chea
 
 ## Reference library
 
+**[Testing agents, skills and MCP servers](docs/04-harness-and-toolkits.md#testing-agents-skills-and-mcp-servers)** — browse 29 optional resources for test planning, Playwright, accessibility, coverage and defect investigation. Starred entries are suggested starting points.
+
 | Modules | What to look up |
 |---|---|
 | [1. Setup](docs/modules/01-setup-check.md) · [2. Context](docs/modules/02-repository-context.md) | Establish a baseline and move between VS Code, CLI and the app |
