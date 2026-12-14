@@ -3,9 +3,9 @@
     - title: Overview
       url: /
       summary: GitHub Copilot for Australian Unity test engineers.
-    - title: Before the session
+    - title: Start learning
       url: /before-the-session.html
-      summary: Prepare your account, test repository, runner and synthetic data.
+      summary: Self-paced 15-minute quick start, practice lab, manual and automation paths, quiz and answers.
 - title: Test engineering modules
   items:
     - title: Setup check

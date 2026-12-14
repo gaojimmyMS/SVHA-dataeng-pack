@@ -18,7 +18,7 @@ Once the local commit exists:
 ```powershell
 gh auth status
 $owner = '<approved-org>'
-gh repo create "$owner/copilot-app-starter-pack" --private --source . --remote origin
+gh repo create "$owner/ausunity-testeng-pack" --private --source . --remote origin
 git push -u origin main
 ```
 
@@ -31,12 +31,12 @@ Confirm the authenticated account can create a private repo in that organisation
 4. After setup, run the workflow manually or push to `main`. The first push may fail if Pages was not enabled yet; rerun after configuring it:
 
 ```powershell
-gh workflow run pages.yml --ref main --repo "$owner/copilot-app-starter-pack"
+gh workflow run pages.yml --ref main --repo "$owner/ausunity-testeng-pack"
 ```
 
 Every push to `main` builds **only `docs/`** with Jekyll, uploads `_site/` and deploys through the `github-pages` environment. Markdown links are rewritten by `jekyll-relative-links`; `jekyll-optional-front-matter` includes guides without YAML headers.
 
-5. Copy the actual site URL from **Settings → Pages** after a successful deployment. Open the index and follow the guide links before sharing. Presenter notes stay in the root README, outside the Pages source.
+5. Copy the actual site URL from **Settings → Pages** after a successful deployment. Follow **Start learning**, check the practice download and open the answer keys before sharing.
 
 ## Private organisation alternative
 Private Pages requires an eligible organisation-owned repository on GitHub Enterprise Cloud. A private repo alone does **not** make its Pages site private. For a private organisation copy, choose **Private** under **GitHub Pages visibility** before running the workflow. Access follows repository read access, not automatic access for all organisation members.

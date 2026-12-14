@@ -6,9 +6,9 @@ home: true
 <section class="hero" aria-labelledby="session-title">
   <div>
     <h1 id="session-title"><span class="sr-only">GitHub Copilot for testing</span>{% include title.svg %}</h1>
-    <p class="hero-lead">Turn a requirement into test cases, check what an automated test actually proves and investigate a failed run with the GitHub Copilot app.</p>
+    <p class="hero-lead">Find two hidden defects in a fictional member profile. Start with a 15-minute browser exercise, then learn to design, automate and explain your tests at your own pace. Copilot is optional.</p>
     <div class="hero-actions">
-      <a class="button button-primary" href="{{ '/before-the-session.html' | relative_url }}">Before the session <span aria-hidden="true">&#8594;</span></a>
+      <a class="button button-primary" href="{{ '/before-the-session.html' | relative_url }}">Start learning <span aria-hidden="true">&#8594;</span></a>
       <a class="button" href="#modules-title">Explore the modules <span aria-hidden="true">&#8595;</span></a>
     </div>
     <p class="hero-meta"><a href="{{ '/04-harness-and-toolkits.html' | relative_url }}#testing-agents-skills-and-mcp-servers">Browse testing agents, skills and MCP servers &#8594;</a></p>
@@ -46,9 +46,9 @@ home: true
   <div class="path-grid">
     <article class="path-card">
       <span class="card-label">For getting started</span>
-      <h3>Get the app ready</h3>
-      <p>Check your account, test repository, runner and synthetic fixtures.</p>
-      <a href="{{ '/before-the-session.html' | relative_url }}">Read the readiness checklist <span aria-hidden="true">&#8594;</span></a>
+      <h3>Choose a learning path</h3>
+      <p>Practise manually, add regression checks or review Copilot output. Compare your work with the answer keys.</p>
+      <a href="{{ '/before-the-session.html' | relative_url }}#choose-your-path">Choose your path <span aria-hidden="true">&#8594;</span></a>
     </article>
     <article class="path-card">
       <span class="card-label">For test engineers</span>
@@ -67,7 +67,7 @@ home: true
 
 <section class="home-section" aria-labelledby="modules-title">
   <div class="section-heading"><h2 id="modules-title">Eight test engineering modules</h2></div>
-  <p class="section-intro">Read in order or jump to the decision in front of you. These are reference modules, not hands-on exercises.</p>
+  <p class="section-intro">Each module includes a practice task, an optional Copilot prompt and a self-check. Use the <a href="https://github.com/gaojimmyMS/ausunity-testeng-demo">separate test lab</a> for hands-on work.</p>
   <div class="guide-grid">
 {% for group in site.data.navigation %}
 {% for item in group.items %}

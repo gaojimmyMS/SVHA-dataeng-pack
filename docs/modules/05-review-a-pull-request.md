@@ -34,4 +34,20 @@ Human review, branch protection and required Actions checks apply to AI-assisted
 
 Review the updated diff and rerun checks affected by the change. A successful old run does not validate new commits. Do not merge simply because the agent reported success.
 
-[Previous: module 4](04-build-and-test.md) | [Guardrails](../05-guardrails-and-tokens.md) | [Next: module 6](06-failure-triage.md)
+## Practise: review a proposed test
+
+Review this fictional change as if it were a pull request. Write a review comment identifying the missing evidence, then add the assertion on paper or in a local `challenge.test.js` test. No GitHub account is needed.
+
+```js
+const profile = createProfile("practice");
+assert.equal(profile.save("A".repeat(41)), false);
+```
+
+> Optional Copilot prompt: Review this test against AC2. Give one concrete false positive and one extra assertion. Do not edit files.
+
+<details>
+<summary>Self-check: would the proposed test catch the overwrite?</summary>
+<p>No. Practice returns false but stores a truncated value. For a fresh profile, add <code>assert.equal(profile.read(), "Sample");</code> after the save. Checking only that the stored value is at most 40 characters would also miss the defect.</p>
+</details>
+
+[Learning paths](../before-the-session.md#choose-your-path) | [Previous: module 4](04-build-and-test.md) | [Guardrails](../05-guardrails-and-tokens.md) | [Next: module 6](06-failure-triage.md)

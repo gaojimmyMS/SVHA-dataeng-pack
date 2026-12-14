@@ -34,4 +34,15 @@ Source files and version-controlled rules are reusable where supported. Chats, a
 
 Merge the relevant example into the application's existing files, check `applyTo` globs, and inspect what the client actually discovers (verify). HVE Core and Awesome Copilot are optional sources, not a required installation step.
 
-[Previous: module 1](01-setup-check.md) | [Harnesses and toolkits](../04-harness-and-toolkits.md) | [Next: module 3](03-plan-a-change.md)
+## Practise: write a hand-off
+
+Read the [lab instructions](https://github.com/gaojimmyMS/ausunity-testeng-demo/blob/main/AGENTS.md). Replace "fix the failed save" with a prompt that lets another session reproduce the issue without removing the seeded defect. A ZIP has no Git history; record the download date instead.
+
+> Optional Copilot prompt: Review my hand-off against AGENTS.md. Identify missing context and any request that changes the lab. Do not edit or execute.
+
+<details>
+<summary>Self-check: compare your scope</summary>
+<p>Example: In the extracted demo, use Practice, reset to Sample, save 40 letters and reopen. Compare with AC1. Report the message and stored value separately. Do not edit the app, change mode or post results. Include the version and what you actually ran.</p>
+</details>
+
+[Learning paths](../before-the-session.md#choose-your-path) | [Previous: module 1](01-setup-check.md) | [Harnesses and toolkits](../04-harness-and-toolkits.md) | [Next: module 3](03-plan-a-change.md)
