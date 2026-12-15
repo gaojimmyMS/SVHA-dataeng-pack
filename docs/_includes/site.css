@@ -132,9 +132,36 @@ blockquote { margin: 1.5rem 0; padding: 0.25rem 1.25rem; border-left: 3px solid 
 .pixel-title, .landscape { display: block; width: 100%; height: auto; }
 .pixel-title { filter: drop-shadow(0 4px var(--cp-border)); }
 .landscape { border: 4px solid var(--cp-border-strong); box-shadow: var(--cp-shadow); }
+.test-bot { cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
+.test-bot:focus { outline: none; }
+.bot-focus { display: none; pointer-events: none; }
+.test-bot:focus-visible .bot-focus { display: inline; }
+.bot-sprite { pointer-events: none; }
+.bot-arm { transform-origin: 95px 68px; }
+.bot-hello, .bot-heart, .test-bot:is(.watching, :focus-visible, .greeting) .bot-check { display: none; }
+.test-bot:is(.watching, :focus-visible):not(.greeting) .bot-hello, .test-bot.greeting .bot-heart { display: inline; }
 @media (prefers-reduced-motion: no-preference) {
   .cursor { animation: boot 0.55s steps(2, end) 3; }
   @keyframes boot { 50% { opacity: 0; } }
+  .test-bot { animation: patrol 4.8s steps(12) infinite, tread .4s steps(2) infinite; }
+  .test-bot:is(.watching, :focus-visible, .greeting) { animation-play-state: paused; }
+  .test-bot:is(.watching, :focus-visible) .bot-arm { animation: wave .45s steps(4) 3; }
+  .test-bot.greeting .bot-sprite { animation: hop .65s steps(6); }
+  @keyframes patrol {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-12px); }
+    75% { transform: translateX(12px); }
+  }
+  @keyframes tread { 50% { translate: 0 -2px; } }
+  @keyframes wave {
+    25% { transform: rotate(-40deg); }
+    75% { transform: rotate(12deg); }
+  }
+  @keyframes hop {
+    40%, 50% { transform: translateY(-15px); }
+    85% { transform: translateY(0); }
+    92% { transform: translateY(-2px); }
+  }
 }
 .hero-lead { max-width: 36rem; margin: 1.5rem 0; color: var(--cp-muted-ink); font-size: 1.1875rem; line-height: 1.7; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 2rem; }

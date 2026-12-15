@@ -1,4 +1,25 @@
 (() => {
+  const bot = document.querySelector(".test-bot");
+  if (bot) {
+    let greetingTimer;
+    function greet() {
+      clearTimeout(greetingTimer);
+      bot.classList.add("greeting");
+      greetingTimer = setTimeout(() => bot.classList.remove("greeting"), 900);
+    }
+    // Touch browsers can keep :hover active after a tap.
+    bot.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") bot.classList.add("watching");
+    });
+    bot.addEventListener("pointerleave", () => bot.classList.remove("watching"));
+    bot.addEventListener("click", greet);
+    bot.addEventListener("keydown", event => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      if (!event.repeat) greet();
+    });
+  }
+
   const basePath = document.documentElement.dataset.baseurl || "";
   const themeSelect = document.getElementById("theme-select");
   const colourPreference = window.matchMedia("(prefers-color-scheme: dark)");
