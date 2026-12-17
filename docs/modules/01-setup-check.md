@@ -1,23 +1,23 @@
 ---
-title: "Module 1: Setup check"
-description: Establish app access and a known baseline before changing a test suite.
+title: "Module 1: Setup check — app access vs. pipeline readiness"
+description: Establish Copilot access and a known-good pipeline baseline before changing a data transform.
 ---
-# Module 1: Setup check
+# Module 1: Setup check — app access vs. pipeline readiness
 
-**Focus:** distinguish Copilot access from test readiness. A signed-in app does not prove the runner can discover or execute a test.
+**Focus:** distinguish Copilot access from pipeline readiness. A signed-in app does not prove you can read the source data, run the transform or reproduce a known result.
 
 ## The baseline
 
 | Area | Evidence to look for |
 |---|---|
 | Identity | Authorised GitHub account, required Copilot entitlement and repository access |
-| Suite | Approved repository, runner configuration and one existing case with a known expected outcome |
-| Local tools | Versions and focused commands documented by that repository |
+| Lab runtime | Python 3.10+ and the extracted lab data; no package installation or cloud access needed |
+| Known-good run | One documented command with a known expected outcome, run before any edit |
 | Workspace | Actual checkout path, current branch and uncommitted changes |
-| Runtime | Isolated synthetic fixture, cleanup procedure and confirmed mock or non-production target |
-| Baseline | Revision, selected test count, actual result and any existing failures before edits |
+| Platform (real team) | Microsoft Fabric workspace access, a non-production Lakehouse and Git integration for the workspace (verify) |
+| Baseline record | Revision, input batches, row counts per layer, exit code and any existing failures |
 
-Check the runner selected the intended case. A command that exits successfully with zero cases is not a passing baseline. This pack supplies no runtime or service access.
+A job that exits 0 is not a passing baseline. Check that it read the intended input and produced the expected counts. This pack supplies no Fabric capacity, Lakehouse or service access.
 
 ## App orientation
 
@@ -25,23 +25,23 @@ Use Projects/repository grouping to find the intended code and a session to keep
 
 Start with Plan for unclear work. Interactive supports incremental implementation and review; approval prompts depend on permissions. Autopilot is for explicitly bounded work, not permission to bypass checks.
 
-Supported Canvas panels can keep plans, previews and diffs alongside the conversation. A normal browser and terminal remain valid fallbacks.
+Supported Canvas panels can keep plans, previews and diffs alongside the conversation. A normal editor and terminal remain valid fallbacks.
 
 ## If something is unavailable
 
-An approved pre-cloned repository can avoid a clone delay. If the suite supports mocks, label those results separately and mark unavailable integration checks as blocked.
+An approved pre-cloned repository or the lab ZIP can avoid a clone delay. If you cannot reach a Fabric workspace, label local results as local and mark Lakehouse checks as blocked.
 
-Do not install an unapproved connector or change shared environment settings to work around an access issue.
+Do not install an unapproved connector, use production data or change shared workspace settings to work around an access issue.
 
 ## Practise: establish a baseline
 
-In the [practice lab](../before-the-session.md), reset Practice, save 20 letters, reopen and reset again. Record each value. No runner or Copilot account is needed for this check.
+In the [practice lab](../before-the-session.md), run `python --version`, then `python pipeline.py reference`. Record the silver row count, the gold table and the exit code. No Copilot account is needed for this check.
 
-> Optional Copilot prompt: Given a fresh profile called Sample and a valid 20-letter change, describe a baseline that checks both saving and isolation. Do not run anything.
+> Optional Copilot prompt: Given the two synthetic admission batches in this lab, describe a baseline record that would let someone else confirm the same run. Do not run or edit anything.
 
 <details>
-<summary>Self-check: what should the next case inherit?</summary>
-<p>Reopen shows 20 letters. Reset restores <code>Sample</code>. Record the mode, date and result. The next case must not inherit 20 letters. A normal save does not verify either limit.</p>
+<summary>Self-check: what does a known-good run look like?</summary>
+<p>Python reports 3.10 or later. Reference prints <code>Load complete: 9 silver rows</code>; gold for 2026-03-01 shows Ward A 2, Ward B 4, Ward C 1, and 2026-03-02 shows Ward A 1, Ward C 1. The exit code is 0. Record the download date and mode. This proves the local model runs; it says nothing about a Fabric Lakehouse.</p>
 </details>
 
 [Learning paths](../before-the-session.md#choose-your-path) | [Install and sign in](../01-install.md) | [Projects and sessions](../02-projects-and-sessions.md) | [Next: module 2](02-repository-context.md)

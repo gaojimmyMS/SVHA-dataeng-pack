@@ -1,5 +1,5 @@
-title: GitHub Copilot for Australian Unity test engineers
-description: Test design, regression automation, failure triage and evidence with the GitHub Copilot app.
+title: GitHub Copilot for SVHA data engineers
+description: Pipeline planning, data checks, load triage and evidence with the GitHub Copilot app and Microsoft Fabric.
 theme: jekyll-theme-primer
 plugins:
   - jekyll-optional-front-matter

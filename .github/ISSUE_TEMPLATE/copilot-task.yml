@@ -1,21 +1,21 @@
-name: Test engineering task
-description: Scope test design, automation or failure investigation using synthetic data only
+name: Data engineering task
+description: Scope a pipeline change, data check or load investigation using synthetic data only
 labels: ["copilot-ready"]
 body:
   - type: textarea
     id: context
-    attributes: {label: Requirement and risk, description: "What could go wrong and who would be affected? No private data or internal links."}
+    attributes: {label: Requirement and impact, description: "What data is affected, which reports or people rely on it, and what could go wrong? No patient or staff data or internal links."}
     validations: {required: true}
   - type: textarea
     id: acceptance
-    attributes: {label: Acceptance criteria, description: "Preconditions, synthetic inputs and observable expected outcomes"}
+    attributes: {label: Acceptance criteria, description: "Tables, grain, business key, synthetic inputs and observable expected results (for example reconciled row counts)"}
     validations: {required: true}
   - type: textarea
     id: constraints
-    attributes: {label: Test scope, description: "Test layer, exclusions, mock or approved non-production environment and dependencies"}
+    attributes: {label: Scope, description: "Layers (bronze, silver, gold), exclusions, approved non-production workspace, dependencies and data contract"}
   - type: textarea
     id: evidence
-    attributes: {label: Evidence, description: "Revision, steps, actual result, retries and gaps. Mark unrun cases explicitly. No raw logs or secrets."}
+    attributes: {label: Evidence, description: "Revision, run, batch, counts by layer, reruns and gaps. Mark unrun checks explicitly. No raw logs, extracts or secrets."}
   - type: dropdown
     id: mode
-    attributes: {label: Task type, options: ["Test design", "Automation", "Coverage review", "Failure triage"]}
+    attributes: {label: Task type, options: ["Pipeline change", "Data quality checks", "Pipeline review", "Load investigation"]}

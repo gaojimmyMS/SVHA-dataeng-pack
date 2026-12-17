@@ -24,10 +24,10 @@
     <use href="#pine" transform="translate(138 57) scale(2)"/><use href="#pine" x="130" y="71"/>
     <path d="M0 85h18v2h17v-2h85v2h16v-3h24v28H0z"/>
   </g>
-  <path fill="url(#soil)" d="M28 93h101v19H28z"/>
+  <g aria-hidden="true"><path fill="#8c5a2b" d="M28 93h101v6H28z"/><path fill="#6e7681" d="M28 99h101v6H28z"/><path fill="#d4a72c" d="M28 105h101v7H28z"/><path fill="#010409" opacity=".35" d="M34 95h6v2h-6zM70 95h4v2h-4zM108 95h8v2h-8zM46 101h8v2h-8zM90 101h5v2h-5zM58 107h4v2h-4zM100 107h9v2h-9z"/></g>
   <path fill="#238636" d="M28 90h101v6h-7v3h-5v-3H93v2h-7v-2H49v4h-5v-4H28z"/>
   <path fill="#56d364" d="M28 88h101v4H28z"/>
-  <g class="test-bot" role="button" tabindex="0" aria-label="Say hello to the test robot">
+  <g class="test-bot" role="button" tabindex="0" aria-label="Say hello to the data robot">
     <rect class="bot-target" x="39" y="18" width="74" height="71" fill="none" pointer-events="all"/>
     <path class="bot-focus" fill="#fff" stroke="#010409" d="M25 46h4v2h4v2h4v4h-4v2h-4v2h-4z"/>
     <g class="bot-sprite">

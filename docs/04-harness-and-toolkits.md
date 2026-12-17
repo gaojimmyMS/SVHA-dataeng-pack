@@ -4,36 +4,36 @@ The **harness** is everything around the model that makes the agent reliable in 
 
 | Layer | File / place | In this pack |
 |---|---|---|
-| Repo brief | `AGENTS.md` | Reference-pack rules plus an example test brief |
-| Custom instructions | `.github/copilot-instructions.md`, `.github/instructions/*.instructions.md` | Test automation and API contract conventions |
-| Custom agents | `.github/agents/*.agent.md` | `test-author` writes tests; `test-reviewer` and `api-contract-checker` are read-only |
-| Prompts | `.github/prompts/*.prompt.md` | `plan-issue`, `write-tests`; app/CLI invocation needs checking (verify) |
-| Skills | `.github/skills/<name>/SKILL.md` | `failure-triage` drafts an investigation from sanitised evidence |
+| Repo brief | `AGENTS.md` | Reference-pack rules plus an example data engineering brief |
+| Custom instructions | `.github/copilot-instructions.md`, `.github/instructions/*.instructions.md` | Pipeline (notebooks, SQL, transforms) and data contract conventions |
+| Custom agents | `.github/agents/*.agent.md` | `pipeline-author` makes changes; `pipeline-reviewer` and `data-contract-checker` are read-only |
+| Prompts | `.github/prompts/*.prompt.md` | `plan-pipeline-change`, `write-data-tests`; app/CLI invocation needs checking (verify) |
+| Skills | `.github/skills/<name>/SKILL.md` | `pipeline-failure-triage` drafts an investigation from sanitised evidence |
 | Tools (MCP) | Client-specific configuration | No MCP configuration is bundled; use approved servers only |
 | Plugins | Client-specific installation | Optional bundles; no plugin is required by this pack |
 
-## Testing agents, skills and MCP servers
+## Data engineering agents, skills and MCP servers
 
-**★ = suggested starting point**, not organisational approval. These are external resources, not bundled installations. For an unclear story, start with `grill-me`. For an existing suite, try `test-gap-audit`. For a browser journey, explore the flow before generating a Playwright test.
+**★ = suggested starting point**, not organisational approval. These are external resources, not bundled installations. For an unclear requirement, start with `grill-me`. For Fabric context, try the `fabric-lakehouse` skill. For a suspected data gap, reconcile before you optimise.
 
 **Before using these resources:**
 
 - Review community agents, skills and any scripts they invoke. Fork and pin a reviewed revision before team use. The links below point to current upstream sources, not pinned copies.
 - Confirm client support, permissions and organisational approval. For Copilot Business and Enterprise, ask an admin to check the **MCP servers in Copilot** policy, which is off by default. Enabling the policy does not grant access to a connected service.
-- Use synthetic fixtures and approved non-production targets only. Keep raw traces, screenshots containing private data and internal links out of shared reports. Agents that change product code are not suitable for test-only tasks.
+- Use synthetic data and approved non-production workspaces only. An MCP server that can query a workspace can read whatever your identity can read: never point one at production or patient data. Keep raw outputs and internal links out of shared reports.
 
 ### Agents from [Awesome Copilot](https://github.com/github/awesome-copilot)
 
 | Agent | What it does |
 |---|---|
-| ★ [Playwright Tester Mode](https://github.com/github/awesome-copilot/blob/main/agents/playwright-tester.agent.md) | Explores the app with Playwright MCP, then writes, runs and fixes Playwright tests. |
-| ★ [QA](https://github.com/github/awesome-copilot/blob/main/agents/qa-subagent.agent.md) | Plans tests, looks for defects and edge cases, and verifies implementations. |
-| ★ [TDD Red Phase](https://github.com/github/awesome-copilot/blob/main/agents/tdd-red.agent.md) | Writes failing tests from an issue before implementation. |
-| [TDD Green Phase](https://github.com/github/awesome-copilot/blob/main/agents/tdd-green.agent.md) | Writes the minimum product code needed to pass the failing tests. |
-| [TDD Refactor Phase](https://github.com/github/awesome-copilot/blob/main/agents/tdd-refactor.agent.md) | Improves code quality and security while keeping tests green. |
-| [Quality Playbook](https://github.com/github/awesome-copilot/blob/main/agents/quality-playbook.agent.md) | Audits a codebase in six quality engineering phases. |
-| [Accessibility Runtime Tester](https://github.com/github/awesome-copilot/blob/main/agents/accessibility-runtime-tester.agent.md) | Checks keyboard flows, focus, dialogs and form errors in a browser against WCAG criteria. |
-| [Gem Browser Tester](https://github.com/github/awesome-copilot/blob/main/agents/gem-browser-tester.agent.md) | Checks end-to-end browser journeys, usability and visual regressions. |
+| ★ [Spark Performance](https://github.com/github/awesome-copilot/blob/main/agents/spark-performance.agent.md) | Diagnoses slow Spark jobs: partitioning, shuffles, skew and joins. |
+| ★ [Python Notebook Sample Builder](https://github.com/github/awesome-copilot/blob/main/agents/python-notebook-sample-builder.agent.md) | Builds small, explained Python notebooks; useful for synthetic examples. |
+| [Power BI Data Modeling Expert](https://github.com/github/awesome-copilot/blob/main/agents/power-bi-data-modeling-expert.agent.md) | Reviews star schemas, relationships and grain for semantic models. |
+| [MS SQL DBA](https://github.com/github/awesome-copilot/blob/main/agents/ms-sql-dba.agent.md) | Helps with T-SQL, indexing and query plans; relevant to a Fabric Warehouse or SQL endpoint. |
+| [Kusto Assistant](https://github.com/github/awesome-copilot/blob/main/agents/kusto-assistant.agent.md) | Writes and explains KQL, for example in a Fabric Eventhouse or Log Analytics (verify). |
+| ★ [Plan](https://github.com/github/awesome-copilot/blob/main/agents/plan.agent.md) | Produces an implementation plan before any edits. |
+| [Debug](https://github.com/github/awesome-copilot/blob/main/agents/debug.agent.md) | Works through a failure systematically: reproduce, isolate, fix and verify. |
+| [SE Security Reviewer](https://github.com/github/awesome-copilot/blob/main/agents/se-security-reviewer.agent.md) | Reviews code for security issues, including secrets and data exposure. |
 
 ### Skills from Awesome Copilot
 
@@ -41,23 +41,20 @@ With GitHub CLI 2.90 or later, use `gh skills install github/awesome-copilot <sk
 
 | Skill | What it does |
 |---|---|
-| ★ [playwright-generate-test](https://github.com/github/awesome-copilot/tree/main/skills/playwright-generate-test) | Generates a Playwright test from a scenario using Playwright MCP. |
-| ★ [playwright-explore-website](https://github.com/github/awesome-copilot/tree/main/skills/playwright-explore-website) | Explores a site to identify journeys worth testing. |
-| [playwright-automation-fill-in-form](https://github.com/github/awesome-copilot/tree/main/skills/playwright-automation-fill-in-form) | Fills forms using Playwright MCP. |
-| [webapp-testing](https://github.com/github/awesome-copilot/tree/main/skills/webapp-testing) | Checks a change in a browser and captures console errors, failed requests and screenshots. |
-| ★ [test-gap-audit](https://github.com/github/awesome-copilot/tree/main/skills/test-gap-audit) | Identifies missing, weak or stale tests without editing files. |
-| ★ [breakdown-test](https://github.com/github/awesome-copilot/tree/main/skills/breakdown-test) | Builds a test strategy, task breakdown and quality plan. |
-| [quality-playbook](https://github.com/github/awesome-copilot/tree/main/skills/quality-playbook) | Generates tests linked to specifications and runs multiple review passes across models. |
-| ★ [csharp-xunit](https://github.com/github/awesome-copilot/tree/main/skills/csharp-xunit) | Applies xUnit practices to .NET unit tests. |
-| [csharp-nunit](https://github.com/github/awesome-copilot/tree/main/skills/csharp-nunit) | Covers NUnit practices, including data-driven tests. |
-| [csharp-mstest](https://github.com/github/awesome-copilot/tree/main/skills/csharp-mstest) | Covers MSTest 3.x/4.x and modern assertions. |
-| [java-junit](https://github.com/github/awesome-copilot/tree/main/skills/java-junit) | Covers JUnit 5/6, AssertJ, Mockito and coverage. |
-| [pytest-coverage](https://github.com/github/awesome-copilot/tree/main/skills/pytest-coverage) | Runs pytest with coverage and adds tests for gaps. |
-| [agentic-eval](https://github.com/github/awesome-copilot/tree/main/skills/agentic-eval) | Reviews AI outputs using self-critique, evaluator loops and rubrics. |
+| ★ [fabric-lakehouse](https://github.com/github/awesome-copilot/tree/main/skills/fabric-lakehouse) | Provides context on Fabric Lakehouse components, schemas, shortcuts and access control. |
+| ★ [sql-server-table-reconciliation](https://github.com/github/awesome-copilot/tree/main/skills/sql-server-table-reconciliation) | Compares tables to find missing, extra or changed rows. |
+| ★ [sql-code-review](https://github.com/github/awesome-copilot/tree/main/skills/sql-code-review) | Reviews SQL for correctness, security and maintainability. |
+| [sql-optimization](https://github.com/github/awesome-copilot/tree/main/skills/sql-optimization) | Suggests query and indexing improvements. |
+| [sql-object-impact-analysis](https://github.com/github/awesome-copilot/tree/main/skills/sql-object-impact-analysis) | Finds what depends on a table, view or procedure before you change it. |
+| [power-bi-model-design-review](https://github.com/github/awesome-copilot/tree/main/skills/power-bi-model-design-review) | Reviews a semantic model's design, relationships and measures. |
+| ★ [pytest-coverage](https://github.com/github/awesome-copilot/tree/main/skills/pytest-coverage) | Runs pytest with coverage and adds tests for gaps in transform code. |
+| ★ [test-gap-audit](https://github.com/github/awesome-copilot/tree/main/skills/test-gap-audit) | Identifies missing, weak or stale checks without editing files. |
+| [breakdown-plan](https://github.com/github/awesome-copilot/tree/main/skills/breakdown-plan) | Breaks a feature into a plan with tasks and dependencies. |
+| [security-review](https://github.com/github/awesome-copilot/tree/main/skills/security-review) | Reviews a change for security risks, including secrets and data exposure. |
 
 ### Skills from [Matt Pocock](https://github.com/mattpocock/skills) (MIT licence)
 
-The upstream Copilot CLI commands install the **plugin bundle**, not just the four skills below. Review the whole bundle first. Skip the first command if the marketplace is already registered.
+The upstream Copilot CLI commands install the **plugin bundle**, not just the three skills below. Review the whole bundle first. Skip the first command if the marketplace is already registered.
 
 ```text
 copilot plugin marketplace add mattpocock/skills
@@ -66,18 +63,18 @@ copilot plugin install mattpocock-skills@mattpocock
 
 | Skill | What it does |
 |---|---|
-| ★ [grill-me](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md) | Asks questions to clarify the plan and acceptance criteria. |
-| ★ [tdd](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md) | Guides red-green-refactor cycles and distinguishes useful tests from brittle ones. |
-| ★ [diagnosing-bugs](https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md) | Reproduces and minimises a failure, then guides a fix and regression test. |
-| ★ [code-review](https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md) | Reviews a change against coding standards and the specification separately. |
+| ★ [grill-me](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md) | Asks questions to clarify the plan, grain, keys and acceptance criteria. |
+| ★ [diagnosing-bugs](https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md) | Reproduces and minimises a failure, then guides a fix and regression check. |
+| [code-review](https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md) | Reviews a change against coding standards and the specification separately. |
 
 ### MCP servers
 
-| Server | Why a test engineer would use it |
+| Server | Why a data engineer would use it |
 |---|---|
-| ★ [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Drives a running app to inspect the page and identify reliable selectors. Copilot cloud agent includes it by default; check availability in your own client. |
-| ★ [Atlassian MCP server](https://github.com/atlassian/atlassian-mcp-server) | Retrieves Jira stories and acceptance criteria, with access to Confluence and Bitbucket where authorised. |
-| [Azure DevOps MCP](https://github.com/microsoft/azure-devops-mcp) | Reads and manages Azure Test Plans. Confirm licence coverage and permissions before updating plans. |
+| ★ [Fabric MCP](https://github.com/microsoft/fabric-mcp) | Gives the agent Fabric API and item context (workspaces, Lakehouses, notebooks). Check which tools it exposes and use a non-production workspace (verify). |
+| ★ [Microsoft Learn MCP](https://github.com/MicrosoftDocs/mcp) | Grounds answers about Fabric, Spark and Azure in current Microsoft documentation. Read-only, no data access. |
+| [Azure MCP](https://github.com/microsoft/mcp) | Inspects Azure resources such as storage, Key Vault metadata and monitoring. Scope the identity carefully. |
+| [Azure DevOps MCP](https://github.com/microsoft/azure-devops-mcp) | Reads work items, repos and pipelines. Confirm permissions before updating anything. |
 | [GitHub MCP server](https://github.com/github/github-mcp-server) | Connects issues and pull requests to GitHub Actions results, including failing checks. |
 
 ## Optional community toolkits
@@ -90,6 +87,6 @@ Confirm organisational approval before installing MCP servers or plugins.
 None of these toolkits is required to use the examples.
 
 ## Coming from Azure DevOps?
-If your team uses Azure DevOps, keep existing workflows. An MCP integration is optional; check compatibility, authentication, exposed tools and approval before use. No server or credentials are bundled here.
+If your team uses Azure DevOps for work items, repos or Fabric deployment, keep existing workflows. An MCP integration is optional; check compatibility, authentication, exposed tools and approval before use. No server or credentials are bundled here.
 
 [Previous: canvas](03-canvas.md) · [Guide index](index.md) · [Next: guardrails and tokens](05-guardrails-and-tokens.md)
