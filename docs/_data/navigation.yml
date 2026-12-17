@@ -2,52 +2,52 @@
   items:
     - title: Overview
       url: /
-      summary: GitHub Copilot for Australian Unity test engineers.
+      summary: GitHub Copilot for St Vincent's Health Australia data engineers.
     - title: Start learning
       url: /before-the-session.html
-      summary: Self-paced 15-minute quick start, practice lab, manual and automation paths, quiz and answers.
-- title: Test engineering modules
+      summary: Self-paced 15-minute quick start, practice lab, learning paths, quiz and answers.
+- title: Data engineering modules
   items:
     - title: Setup check
       module: "1"
       short: Setup
       url: /modules/01-setup-check.html
-      summary: Confirm app access and establish a baseline for the test suite.
+      summary: Confirm app access and establish a known-good pipeline run before changing anything.
     - title: Repository context and client hand-offs
       module: "2"
       short: Context
       url: /modules/02-repository-context.html
-      summary: Bring instructions, agents and skills from VS Code and CLI into the app.
-    - title: Design risk-based tests
+      summary: Bring instructions, agents and skills for notebooks and SQL from VS Code and CLI into the app.
+    - title: Plan a pipeline change
       module: "3"
-      short: Design
+      short: Plan
       url: /modules/03-plan-a-change.html
-      summary: Map acceptance criteria to boundary cases, expected outcomes and open questions.
-    - title: Automate regression checks
+      summary: Map a requirement to grain, business keys, watermarks, edge cases and open questions.
+    - title: Build and test transforms
       module: "4"
-      short: Automate
+      short: Build
       url: /modules/04-build-and-test.html
-      summary: Choose test layers, isolate fixtures and assert observable outcomes.
-    - title: Review through a pull request
+      summary: Add unit tests, data-quality assertions and reconciliation against the source.
+    - title: Review a pipeline PR
       module: "5"
       short: Review
       url: /modules/05-review-a-pull-request.html
-      summary: Review the diff, tests and integration risks before a human approves the change.
-    - title: Triage failed tests
+      summary: Check keys, late data, idempotency, sensitive columns and evidence before a human approves.
+    - title: Triage a failed or late load
       module: "6"
       short: Triage
       url: /modules/06-failure-triage.html
-      summary: Investigate CI failures, flaky tests and retries with controlled comparisons.
-    - title: Report defects and test evidence
+      summary: Investigate failed, late or silently wrong loads with controlled comparisons.
+    - title: Lineage, data contracts and hand-off
       module: "7"
-      short: Report
+      short: Hand-off
       url: /modules/07-work-items-and-playback.html
-      summary: Link reproducible defects, test results and outstanding risks to work items.
+      summary: Record lineage, reconciliation evidence and outstanding risks against work items.
     - title: Which tool when
       module: "8"
       short: Tools
       url: /modules/08-which-tool-when.html
-      summary: Choose the app, VS Code or CLI; use connectors, automations and dashboards deliberately.
+      summary: Choose the app, VS Code, CLI or Fabric; use MCP servers, automations and dashboards deliberately.
 - title: Bring your setup
   items:
     - title: Bring your customisations
@@ -57,7 +57,7 @@
     - title: Install and sign in
       number: "01"
       url: /01-install.html
-      summary: Check account access, installation and the first session.
+      summary: Check account access, installation, Python for the lab and the first session.
 - title: App reference
   items:
     - title: Projects and sessions
@@ -67,15 +67,15 @@
     - title: Integrated Canvas
       number: "03"
       url: /03-canvas.html
-      summary: Review a plan, inspect a running UI and keep evidence visible.
+      summary: Review a plan, compare outputs side by side and keep evidence visible.
     - title: Harnesses and toolkits
       number: "04"
       url: /04-harness-and-toolkits.html
-      summary: Browse testing agents, Playwright and TDD skills, coverage tools and MCP servers for Jira, Azure DevOps and GitHub.
+      summary: Browse data engineering agents, skills and MCP servers for Fabric, Azure, Azure DevOps and GitHub.
     - title: Guardrails and tokens
       number: "05"
       url: /05-guardrails-and-tokens.html
-      summary: Keep data safe, changes reviewable and model usage focused.
+      summary: Keep health data safe, changes reviewable and model usage focused.
 - title: Resources
   items:
     - title: Cheat sheet

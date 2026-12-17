@@ -36,7 +36,7 @@
             <path fill="var(--cp-accent-fg)" d="M3 6h10v5H3z"/>
             <path fill="currentColor" d="M5 7h2v3H5zM9 7h2v3H9z"/>
           </svg>
-          <span>Australian Unity <span class="brand-detail">Testing</span></span>
+          <span>SVHA <span class="brand-detail">Data engineering</span></span>
         </a>
         <div class="search-wrap">
           <form role="search" id="guide-search-form">
@@ -87,7 +87,7 @@
           <div class="breadcrumb"><a href="{{ '/' | relative_url }}">Overview</a><span aria-hidden="true">/</span><span>{{ current_title | escape }}</span></div>
         {% endunless %}
         {% if current_module %}
-          <nav class="module-route" aria-label="Test engineering modules">
+          <nav class="module-route" aria-label="Data engineering modules">
             <ol>
               {% for group in site.data.navigation %}
                 {% for item in group.items %}
@@ -104,7 +104,7 @@
         </article>
         <footer class="page-footer">
           <span>{{ site.title | escape }}</span>
-          <span>Reference pack, not a runnable test suite.</span>
+          <span>Reference pack, not a runnable pipeline.</span>
           <a href="{{ site.github.repository_url }}">View repository <span aria-hidden="true">&#8599;</span></a>
         </footer>
       </main>

@@ -1,6 +1,6 @@
 # 2. Projects and sessions
 
-Open this pack for reference or an approved test repository for execution. Use a **session** for each task. Project labels vary by app build; do not assume every session has an isolated checkout.
+Open this pack for reference, the practice lab for exercises, or an approved data repository for real work. Use a **session** for each task. Project labels vary by app build; do not assume every session has an isolated checkout.
 
 ## Add the repository
 - **From GitHub:** use the repository-opening flow available in your build and select the intended repository.
@@ -18,8 +18,8 @@ Exact add/open menu labels need confirming in the session build (verify). Check 
 | **Local vs cloud** | Local uses your machine and tools. Cloud work requires repository access and enterprise policy approval; review any resulting PR |
 
 ## Project instructions
-Keep shared test conventions in version-controlled repository files. Merge existing rules using [guide 00](00-bring-your-customisations.md). Do not rely on an unshared local setting for team conventions.
+Keep shared data engineering conventions in version-controlled repository files. Merge existing rules using [guide 00](00-bring-your-customisations.md). Do not rely on an unshared local setting for team conventions.
 
-**Plan prompt for this pack:** "Read the example requirement in module 3. Identify boundary values, expected results and missing rules. Do not edit files or run tests."
+**Plan prompt for the lab:** "Read the example requirement in module 3 and `pipeline.py`. Identify the grain, business key, watermark, expected counts and missing rules. Do not edit files or run commands."
 
 [Previous: install](01-install.md) · [Guide index](index.md) · [Next: canvas](03-canvas.md)
